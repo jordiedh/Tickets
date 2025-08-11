@@ -1,0 +1,50 @@
+{
+    "open": {
+        "wa": "0",
+        "vic/tas": "0",
+        "sa/nt": "0",
+        "qld": "0",
+        "nsw": "0",
+        "other": "0",
+        "total": "0"
+    },
+    "new": {
+        "wa": "0",
+        "vic/tas": "0",
+        "sa/nt": "0",
+        "qld": "0",
+        "nsw": "0"
+    },
+    "urgent": {
+        "wa": "0",
+        "vic/tas": "0",
+        "sa/nt": "0",
+        "qld": "0",
+        "nsw": "0"
+    },
+    "solved": {
+        "wa": "0",
+        "vic/tas": "0",
+        "sa/nt": "0",
+        "qld": "0",
+        "nsw": "0",
+        "other": "0",
+        "total": "0"
+    },
+    "people": [
+        {"name": "Bob", "closedView": "0", "startTime": "10:00", "endTime": "18:30"},
+        {"name": "Cooper", "closedView": "0", "startTime": "8:30", "endTime": "17:00"},
+        {"name": "Stacy", "closedView": "0", "startTime": "9:00", "endTime": "17:30"}, 
+        {"name": "Adam", "closedView": "0", "startTime": "7:30", "endTime": "16:00"},
+        {"name": "Brian", "closedView": "0", "startTime": "7:30", "endTime": "16:00"},
+        {"name": "Daniel", "closedView": "0", "startTime": "8:00", "endTime": "16:30"},
+        {"name": "Logan", "closedView": "0", "startTime": "8:00", "endTime": "16:30"},
+        {"name": "Rachel", "closedView": "0", "startTime": "10:00", "endTime": "18:30"},
+        {"name": "Jordan", "closedView": "0", "startTime": "9:00", "endTime": "17:30"},
+        {"name": "Patrick", "closedView": "0", "startTime": "7:30", "endTime": "16:00"}
+
+    ],
+    "other": {
+        "voicemail": "6487686064153"
+    }
+}

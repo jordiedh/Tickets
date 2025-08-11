@@ -1,0 +1,143 @@
+<%- include('../views/header'); %>
+
+<div class="container-fluid mt-3">
+  <div class="row">
+
+    <!-- LEFT COLUMN: STATUS ROWS -->
+    <div class="col-lg-9">
+      <% ['new','open','urgent','solved'].forEach(status => {
+           const blocks = ticketCounts[status];
+           if (!blocks) return;
+      %>
+        <div class="d-flex align-items-center mb-4">
+          <div style="flex:0 0 5rem; margin-right:1rem; font-weight:bold; text-shadow:-1px -1px 0 black,1px -1px 0 black,-1px 1px 0 black,1px 1px 0 black;">
+            <% let bg, color;
+               switch(status) {
+                 case 'new':    bg='#FFC107'; color='#fff'; break;
+                 case 'open':   bg='#DC3545'; color='#fff'; break;
+                 case 'urgent': bg='#004cff'; color='#fff'; break;
+                 default:       bg='#6C757D'; color='#fff';
+               }
+            %>
+            <span class="d-inline-block fw-bold text-center w-100 py-1 rounded"
+                  style="background:<%= bg %>; color:<%= color %>; font-size:1.1rem;">
+              <%= status.toUpperCase() %>
+            </span>
+          </div>
+
+          <div class="d-flex flex-wrap" style="gap:1.5rem;">
+            <% Object.entries(blocks).forEach(([state,count]) => {
+                 let colour='good';
+                 if (status==='solved')                   colour='white';
+                 else if ((status==='new'||status==='urgent') && count>=5) colour='bad';
+                 else if ((status==='new'||status==='urgent') && count>0)   colour='attention';
+                 else if (state==='total' && count>125)     colour='bad';
+                 else if (state==='total' && count>99)      colour='attention';
+                 else if (state!=='total' && count>15)                         colour = count<30 ? 'attention' : 'bad';
+            %>
+              <a href="https://worldsmartsupport.zendesk.com/agent/filters/<%= maps[status][state] %>"
+                 class="card text-white text-center"
+                 style="width:150px; text-decoration:none;">
+                <div class="card-header" style="font-size:1.25rem;"><%= state.toUpperCase() %></div>
+                <div class="card-body py-3">
+                  <h2 class="<%= colour %> mb-0" style="font-size:3rem;"><%= count %></h2>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- RIGHT COLUMN: AGENT LIST -->
+    <div class="col-lg-3">
+      <div class="agent-list p-3 rounded bg-white">
+        <div class="card mb-4">
+          <div class="card-body">
+            <% Object.keys(sortedAgents).forEach(agent => {
+                const awayState = away[agent];
+                let stat = sortedAgents[agent], extra='';
+                if (awayState===-1)      stat='🤮';
+                else if (awayState===-2) stat='✈️';
+                else if (awayState>0) {
+                  const t = (Date.now()-awayState)+awayPast[agent];
+                  const h = Math.floor(t/3600000);
+                  const m = ('0'+Math.floor((t%3600000)/60000)).slice(-2);
+                  extra = `🍕 ${h}:${m}`;
+                }
+                const effort    = sortedAgents[agent] / (agentShift[agent]/100*8.5);
+                const predicted = effort * 8.5;
+                let barcol;
+                if (awayState<0)            barcol = 'var(--agent-bg)';
+                else if (predicted >= 24) barcol = 'var(--lb-blue)';
+                else if (predicted >= 12) barcol = 'var(--lb-green)';
+                else if (predicted >= 9) barcol = 'var(--lb-yellow)';
+                /*else if (predicted>=30)     barcol = 'var(--lb-pink)';
+                else if (predicted>=25)     barcol = 'var(--lb-purple)';
+                else if (predicted>=20)     barcol = 'var(--lb-blue)';
+                else if (predicted>=17)     barcol = 'var(--lb-green-3)';
+                else if (predicted>=14)     barcol = 'var(--lb-green-2)';
+                else if (predicted>=12)     barcol = 'var(--lb-green)';
+                else if (predicted>=10)     barcol = 'var(--lb-yellow)';
+                else if (predicted>=9)      barcol = 'var(--lb-orange-2)';
+                else if (predicted>=7)      barcol = 'var(--lb-orange-1)';*/
+                else                         barcol = 'var(--lb-red)';
+                const pct     = awayState<0 ? 100 : agentShift[agent];
+                const btnType = awayState>0 ? 'danger':'success';
+            %>
+              <div class="d-flex align-items-center mb-3">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <a href="https://worldsmartsupport.zendesk.com/agent/filters/<%= views[agent] %>"
+                       target="_blank"
+                       class="agent-name <%= awayState>0?'away':'active' %>">
+                      <%= agent %>
+                    </a>
+                    <span class="agent-stat"><%= extra %> <%= stat %></span>
+                  </div>
+                  <div class="progress" style="height:8px;">
+                    <div class="progress-bar"
+                         role="progressbar"
+                         style="width:<%= pct %>%; background-color:<%= barcol %>;"
+                         aria-valuenow="<%= pct %>"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                    </div>
+                  </div>
+                </div>
+                <% if (awayState>=0) { %>
+                  <form action="/" method="POST" class="ml-2">
+                    <input type="hidden" name="agent" value="<%= agent %>">
+                    <button type="submit" class="btn btn-<%= btnType %> btn-sm">
+                      <i class="bi bi-<%= awayState>0?'stop':'play' %>-fill"></i>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function changeTimezone(date, ianatz) {
+    const inv = new Date(date.toLocaleString('en-US',{timeZone:ianatz}));
+    return new Date(date.getTime() - (date.getTime()-inv.getTime()));
+  }
+  function updateTimes() {
+    ['wa','qld','nsw','sa','vic'].forEach((id,i)=>{
+      const tz = ['Australia/Perth','Australia/Brisbane','Australia/Sydney','Australia/Adelaide','Australia/Melbourne'][i];
+      const d = changeTimezone(new Date(), tz);
+      let h = d.getHours(); if(h>12) h-=12;
+      document.getElementById(id).textContent = `${h}:${('0'+d.getMinutes()).slice(-2)}`;
+    });
+  }
+  updateTimes();
+  setInterval(updateTimes, 60000);
+</script>
+
+<%- include('../views/footer') %>

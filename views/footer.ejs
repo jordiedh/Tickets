@@ -1,0 +1,72 @@
+<!-- jQuery, Popper, and Bootstrap JS (no SRI so it can’t get blocked) -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" crossorigin="anonymous">
+</script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script>
+    function copy(el) {
+        // Get the text field
+        var copyText = "<%= superuser %>";
+
+        // Copy the text inside the text field
+        if (typeof (navigator.clipboard) == 'undefined') {
+            var textArea = document.createElement("textarea");
+            textArea.value = copyText;
+            textArea.style.position = "fixed"; //avoid scrolling to bottom
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                var successful = document.execCommand('copy');
+                var msg = successful ? 'successful' : 'unsuccessful';
+                console.log('copied superuser')
+            } catch (err) {
+                console.log('error copying')
+            }
+
+            document.body.removeChild(textArea)
+        } else {
+            navigator.clipboard.writeText(copyText);
+        }
+
+        $(el).attr('title', 'Copied ✔️')
+            .tooltip('_fixTitle')
+            .tooltip('show');
+
+    }
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+
+<!-- Dark Mode Toggle Behavior -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggle = document.getElementById('darkToggle');
+        const serverPref = <%- JSON.stringify(darkMode) %>;
+        if (serverPref === null) {
+            toggle.checked = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } else {
+            toggle.checked = serverPref;
+        }
+        document.body.classList.toggle('dark', toggle.checked);
+
+        toggle.addEventListener('change', function () {
+            document.body.classList.toggle('dark', this.checked);
+            fetch('/toggle-dark-mode', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    darkMode: this.checked
+                })
+            }).catch(console.error);
+        });
+    });
+</script>
+</body>
+
+</html>

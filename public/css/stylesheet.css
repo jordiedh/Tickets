@@ -1,0 +1,398 @@
+@font-face {
+  font-display: block;
+  font-family: "bootstrap-icons";
+  src: url("./fonts/bootstrap-icons.woff2?8d200481aa7f02a2d63a331fc782cfaf") format("woff2"),
+    url("./fonts/bootstrap-icons.woff?8d200481aa7f02a2d63a331fc782cfaf") format("woff");
+}
+
+/* theme variables */
+:root {
+  --card-bg: #dfdfdf;
+  --navbar-text: #000000;
+  --table-text: #000000;
+  --card-header-fg: #c9c9c9;
+  --card-body-fg: #333333;
+  --card-border: #cfcfcf;
+  --agent-bg: #eeeeee;
+  --white-text: #faf3dc;
+  --lb-red: #e75151;
+  --lb-orange-1: #f3722c;
+  --lb-orange-2: #f8961e;
+  --lb-yellow: #f9c74f;
+  --lb-green: #90be6d;
+  --lb-green-2: #43aa8b;
+  --lb-green-3: #60bd9e;
+  --lb-blue: #277da1;
+  --lb-purple: #6752b6;
+  --lb-pink: #8f41a7;
+  --agent-text: #000000;
+}
+
+body.dark {
+  --white-text: #faf3dc;
+  --table-text: #faf3dc;
+  --navbar-text: #faf3dc;
+  --agent-text: #faf3dc;
+  --card-bg: #2b2b2b;
+  --card-header-fg: #eeeeee;
+  --card-body-fg: #eeeeee;
+  --card-border: #444444;
+  --agent-bg: #eeeeee;
+}
+
+.bg-white {
+  background-color: #f0f0f0 !important;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+button,
+input,
+select,
+textarea,
+div,
+li {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.navbar .btn-light,
+.navbar {
+  color: #333 !important;
+  font-weight: 500 !important;
+}
+
+#suButton {
+  color: var(--white-text) !important;
+}
+
+/* global body */
+body {
+  background-color: #f0f0f0 !important;
+}
+
+body.dark {
+  background-color: #383838 !important;
+}
+
+/* layout helpers */
+.body-container,
+.main {
+  display: flex;
+}
+
+.main {
+  padding-top: 80px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* status badges */
+.status {
+  display: block;
+  box-sizing: border-box;
+  position: relative;
+  text-align: center;
+  font-weight: 600;
+  height: 60px;
+  line-height: 20px;
+  border-radius: 4px;
+  color: var(--white-text);
+  padding: 17px 10px 0;
+  font-size: 50px;
+  text-transform: capitalize;
+}
+
+/* solved/open/leaderboard boxes */
+#solved,
+#open,
+#leaderboard {
+  display: block;
+  position: relative;
+}
+
+#solved {
+  width: 240px;
+  height: 60px;
+  top: -30px;
+  left: -598px;
+  background-color: #87929d;
+}
+
+#open {
+  width: 240px;
+  height: 60px;
+  top: 30px;
+  left: -204px;
+  background-color: #c73422;
+}
+
+#leaderboard {
+  font-size: 30px;
+  background-color: #edaf45;
+}
+
+/* leaderboard bar */
+.leaderboard-good {
+  position: relative;
+  width: 200px;
+  height: 50px;
+  background-color: #77f571;
+  color: var(--white-text);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.leaderboard-good:after {
+  content: '\A';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background-color: #09b800;
+  border-radius: 8px;
+}
+
+/* text shadow for headers & counts */
+.card-header,
+.card-body h2 {
+  font-weight: bold;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+/* count colours */
+.card-body h2.default {
+  color: var(--white-text) !important;
+}
+
+.card-body h2.attention {
+  color: #dda235 !important;
+}
+
+.card-body h2.bad {
+  color: #d34141 !important;
+}
+
+.card-body h2.good {
+  color: #03a654 !important;
+}
+
+/* flash animation */
+.flash-red {
+  animation: red-animation 1s infinite;
+}
+
+@keyframes red-animation {
+
+  0%,
+  49% {
+    background-color: #2d3239;
+  }
+
+  50%,
+  100% {
+    background-color: #ad1a10;
+  }
+}
+
+/* misc utils */
+.rotate {
+  transform: rotate(270deg);
+}
+
+.column {
+  z-index: 1;
+}
+
+.mr-n2 {
+  margin-right: -0.75em !important;
+}
+
+.gray {
+  background-color: #2d3239;
+}
+
+/* toggle switch */
+.checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+.checkbox-label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 50px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50px;
+  background-color: #111;
+  cursor: pointer;
+}
+
+.checkbox-label .ball {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform 0.2s linear;
+}
+
+.checkbox:checked+.checkbox-label .ball {
+  transform: translateX(24px);
+}
+
+.bi-moon-fill {
+  color: #f1c40f !important;
+}
+
+.bi-sun-fill {
+  color: #f39c12 !important;
+}
+
+/* navbar */
+.navbar {
+  background-color: #d4d4d4;
+  border-bottom: 1px solid #ddd;
+}
+
+body.dark .navbar {
+  background-color: #1a1b1d;
+  border-bottom: 1px solid #444;
+}
+
+body.dark .navbar .nav-link,
+body.dark .navbar .navbar-toggler-icon,
+body.dark .navbar .btn {
+  color: var(--white-text) !important;
+}
+
+body.dark .navbar .btn-light {
+  background-color: #35383a !important;
+}
+
+body.dark .navbar .btn-primary {
+  background-color: #0d6efd !important;
+}
+
+body.dark .navbar .btn-danger {
+  background-color: #dc3545 !important;
+}
+
+/* card theming */
+.card,
+.card-header,
+.card-body {
+  background-color: var(--card-bg) !important;
+  color: var(--white-text) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+/* agent list */
+body.dark .agent-list.bg-white {
+  background-color: #383838 !important;
+  border-color: #525252 !important;
+}
+
+body.dark .agent-list .card {
+  background-color: #2e2e2e !important;
+  border-color: #525252 !important;
+}
+
+.agent-list .agent-name.away {
+  color: #17a636;
+}
+
+.agent-list .agent-name.active {
+  color: var(--agent-text) !important;
+}
+
+.agent-list .agent-stat {
+  color: var(--agent-text) !important;
+}
+
+/* form inputs */
+.input-field {
+  display: block;
+  border: 1px solid #d1d1d1;
+  padding: 8px;
+  margin-right: 4px;
+}
+
+.input-plus,
+.email-input__w {
+  display: flex;
+}
+
+.email-input__w {
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.inputs-set,
+#leave-list {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.btn-submit,
+.btn-add-input,
+.btn-del-input {
+  border: none;
+  padding: 8px 12px;
+}
+
+.btn-submit {
+  background-color: rgb(152, 247, 199);
+}
+
+.btn-add-input {
+  background-color: rgb(127, 187, 255);
+  margin-right: 4px;
+}
+
+.btn-del-input {
+  background-color: rgb(255, 127, 148);
+}
+
+.card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+.card-header .card-body {
+  color: var(--white-text) !important;
+  background-color: var(--card-bg) !important;
+}
+
+.table {
+  color: var(--table-text) !important;
+  background-color: transparent !important;
+}
+
+.agent-number {
+  color: var(--agent-text) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--navbar-text) !important;
+}

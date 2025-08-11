@@ -1,0 +1,84 @@
+<%- include('../views/header'); %>
+
+<div id="warning" aria-live="polite" aria-atomic="true" style="position: fixed; top: 80px; right: 20px; min-width: 400px; z-index: 9999; opacity: 0; transition: opacity 0.3s ease;">
+  <div class="toast">
+    <div class="toast-header">
+      <img src="https://static-00.iconduck.com/assets.00/warning-sign-emoji-512x512-55luoui7.png" class="rounded mr-2" style="height:15px">
+      <strong class="mr-auto">WARNING</strong>
+    </div>
+    <div class="toast-body">
+      You cannot delete the last element of this list.
+    </div>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <form id="form" action="/leaveadd/" method="POST">
+    <fieldset id="leave-list" class="inputs-set input-field" style="border: none; padding: 0; margin: 0;">
+      <div id="divsContainer">
+        <div class="input-group mb-3" style="max-width: 800px;">
+          <div class="input-group-prepend">
+            <select name="agents" class="custom-select" required>
+              <option value="" selected disabled hidden>Select Agent</option>
+              <% Object.keys(away).sort().forEach(agent => { %>
+                <option><%= agent %></option>
+              <% }) %>
+            </select>
+          </div>
+          <input type="date" name="leave_field" class="form-control" required>
+          <input type="date" name="leave_field2" class="form-control" required>
+          <div class="input-group-append">
+            <button type="button" class="btn btn-primary btn-add-input mr-1">+</button>
+            <button type="button" class="btn btn-danger btn-del-input">-</button>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+    <input class="btn btn-primary btn-lg" type="submit" value="Save">
+  </form>
+</div>
+
+<script>
+const tooltip = document.getElementById("warning");
+let nowFading = Date.now();
+
+function showWarning() {
+  tooltip.style.opacity = "1";
+  nowFading = Date.now();
+  setTimeout(() => {
+    if (Date.now() - nowFading >= 4900) {
+      tooltip.style.opacity = "0";
+    }
+  }, 5000);
+}
+
+function removeRow(event) {
+  event.preventDefault();
+  const container = document.getElementById('divsContainer');
+  const group = event.target.closest('.input-group');
+  if (container.childElementCount > 1) {
+    group.remove();
+  } else {
+    showWarning();
+  }
+}
+
+function addRow(event) {
+  event.preventDefault();
+  const container = document.getElementById('divsContainer');
+  const first = container.querySelector('.input-group');
+  const clone = first.cloneNode(true);
+
+  clone.querySelectorAll('input').forEach(input => input.value = '');
+  clone.querySelector('.btn-add-input').addEventListener('click', addRow);
+  clone.querySelector('.btn-del-input').addEventListener('click', removeRow);
+
+  container.appendChild(clone);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.btn-add-input').addEventListener('click', addRow);
+  document.querySelector('.btn-del-input').addEventListener('click', removeRow);
+});
+</script>
+<%- include('../views/footer') %>

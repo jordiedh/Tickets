@@ -1,0 +1,33 @@
+<%- include('../views/header'); %>
+<body>
+  <div class="body-container">
+    <!--NAVBAR-->
+    <nav class="navbar navbar-expand-lg navbar-dark gray" style="padding-left:15px; width: 100%;">
+      <a class="navbar-brand" href="/"><img src="/img/worldsmart.png" style="width: 13%; padding-right: 15px">WorldSmart Support Overview</a>
+	  </nav>
+  </div>
+  <div class="dropdown">
+    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+      <% Object.keys(away).forEach(agent => {%>
+        <a class="dropdown-item" href="?agent=<%=agent%>"><%=agent%></a>
+      <%})%>
+    </div>
+  </div>
+  <div style="margin-left: 15px; margin-top: 10px;">
+  <%if(agent != null) {
+
+    let sick = "";
+    if(away[agent] == 1) sick = "checked"%>
+<form action "/config/" method="POST">
+    <div class="form-check form-switch">
+      <input type="hidden" id="agent" name="agent" value="<%=agent%>">
+        <input class="form-check-input" type="checkbox" id="sick" name="sick" <%=sick%>>
+        <label class="form-check-label" for="sick">Sick today</label>
+      </div>
+      <input class="btn btn-primary btn-lg" type="submit" value="Save">
+    </form>
+      
+
+  <%}%>
+    </div>
+<%- include('../views/footer') %>
